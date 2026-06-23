@@ -1,0 +1,597 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>O caso Midjourney — Briefing</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght,SOFT,WONK@0,9..144,200..900,0..100,0..1;1,9..144,200..900,0..100,0..1&family=Newsreader:ital,opsz,wght@0,6..72,200..800;1,6..72,200..800&family=JetBrains+Mono:wght@400;500;700&display=swap" rel="stylesheet">
+<style>
+  :root {
+    /* Tema: Vermelho terroso — tech / IA / risco / aposta ousada */
+    --bg: #F1EFE9;
+    --bg-alt: #E4E1D5;
+    --ink: #11140F;
+    --ink-soft: #2F352B;
+    --muted: #6E7268;
+    --rule: #C6C0B2;
+    --accent: #B5391C;
+    --accent-deep: #7A2412;
+    --highlight: #F4D35E;
+    --max: 1180px;
+  }
+
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  html { scroll-behavior: smooth; }
+
+  body {
+    background: var(--bg);
+    color: var(--ink);
+    font-family: 'Newsreader', Georgia, serif;
+    font-size: 18px;
+    line-height: 1.65;
+    font-feature-settings: "ss01", "ss02", "onum";
+    -webkit-font-smoothing: antialiased;
+    background-image:
+      radial-gradient(at 15% 8%, rgba(181,57,28,0.05) 0%, transparent 42%),
+      radial-gradient(at 85% 92%, rgba(17,20,15,0.06) 0%, transparent 40%);
+  }
+
+  ::selection { background: var(--accent); color: var(--bg); }
+
+  .wrap { max-width: var(--max); margin: 0 auto; padding: 0 48px; }
+
+  /* === MASTHEAD === */
+  .masthead { border-bottom: 2px solid var(--ink); padding: 32px 0 18px; margin-bottom: 64px; }
+  .masthead-inner {
+    display: flex; justify-content: space-between; align-items: baseline;
+    font-family: 'JetBrains Mono', monospace; font-size: 11px;
+    letter-spacing: 0.18em; text-transform: uppercase; color: var(--ink-soft);
+  }
+  .masthead-brand {
+    font-family: 'Fraunces', serif; font-weight: 600;
+    font-variation-settings: "SOFT" 50, "WONK" 1; font-size: 14px;
+    letter-spacing: 0.04em; text-transform: none; color: var(--ink);
+  }
+  .masthead-brand em { font-style: italic; color: var(--accent); }
+
+  /* === HERO === */
+  .hero { padding: 0 0 96px; border-bottom: 1px solid var(--rule); margin-bottom: 80px; }
+  .eyebrow {
+    font-family: 'JetBrains Mono', monospace; font-size: 11px;
+    letter-spacing: 0.24em; text-transform: uppercase; color: var(--accent);
+    margin-bottom: 32px; display: inline-block; padding: 6px 12px;
+    border: 1px solid var(--accent); border-radius: 2px;
+  }
+  h1.title {
+    font-family: 'Fraunces', serif; font-weight: 400;
+    font-variation-settings: "opsz" 144, "SOFT" 30, "WONK" 1;
+    font-size: clamp(48px, 7vw, 96px); line-height: 0.96;
+    letter-spacing: -0.025em; margin-bottom: 28px; max-width: 15ch;
+  }
+  h1.title em { font-style: italic; font-variation-settings: "opsz" 144, "SOFT" 100, "WONK" 1; color: var(--accent); }
+  .deck {
+    font-family: 'Newsreader', serif; font-style: italic;
+    font-size: clamp(20px, 2vw, 26px); line-height: 1.4; color: var(--ink-soft);
+    max-width: 46ch; margin-bottom: 56px; font-weight: 300;
+  }
+
+  .stat-strip { display: grid; grid-template-columns: repeat(4, 1fr); gap: 0; border-top: 1px solid var(--rule); border-bottom: 1px solid var(--rule); }
+  .stat { padding: 24px 24px 24px 0; border-right: 1px solid var(--rule); }
+  .stat:last-child { border-right: none; padding-right: 0; }
+  .stat:not(:first-child) { padding-left: 24px; }
+  .stat-label { font-family: 'JetBrains Mono', monospace; font-size: 10px; letter-spacing: 0.2em; text-transform: uppercase; color: var(--muted); margin-bottom: 12px; }
+  .stat-value { font-family: 'Fraunces', serif; font-variation-settings: "opsz" 72, "SOFT" 30; font-size: 36px; font-weight: 500; line-height: 1; letter-spacing: -0.02em; }
+  .stat-value small { font-size: 15px; color: var(--muted); font-weight: 400; margin-left: 4px; }
+
+  /* === SECTION === */
+  section { padding-bottom: 96px; }
+  .section-num { font-family: 'JetBrains Mono', monospace; font-size: 11px; letter-spacing: 0.2em; color: var(--accent); margin-bottom: 16px; display: block; }
+  h2 {
+    font-family: 'Fraunces', serif; font-weight: 400;
+    font-variation-settings: "opsz" 72, "SOFT" 40, "WONK" 1;
+    font-size: clamp(36px, 4.5vw, 56px); line-height: 1.05;
+    letter-spacing: -0.02em; margin-bottom: 40px; max-width: 20ch;
+  }
+  h2 em { font-style: italic; color: var(--accent); font-variation-settings: "opsz" 72, "SOFT" 100, "WONK" 1; }
+  h3 { font-family: 'Fraunces', serif; font-weight: 500; font-variation-settings: "opsz" 36, "SOFT" 50; font-size: 24px; line-height: 1.2; margin-bottom: 12px; letter-spacing: -0.01em; }
+
+  p { margin-bottom: 18px; max-width: 64ch; color: var(--ink-soft); }
+  p.lede { font-size: 22px; line-height: 1.5; color: var(--ink); max-width: 56ch; margin-bottom: 32px; }
+  p.lede::first-letter { font-family: 'Fraunces', serif; font-variation-settings: "opsz" 144, "SOFT" 30, "WONK" 1; font-size: 88px; float: left; line-height: 0.85; margin: 6px 14px 0 -4px; color: var(--accent); font-weight: 500; }
+
+  strong { color: var(--ink); font-weight: 600; }
+  em { font-style: italic; }
+
+  /* === TLDR BOX === */
+  .tldr { background: var(--ink); color: var(--bg); padding: 48px; margin-bottom: 32px; position: relative; overflow: hidden; }
+  .tldr::before { content: 'TL;DR'; position: absolute; top: 20px; right: 24px; font-family: 'JetBrains Mono', monospace; font-size: 10px; letter-spacing: 0.3em; color: var(--highlight); }
+  .tldr h3 { color: var(--bg); margin-bottom: 20px; }
+  .tldr p { color: rgba(241,239,233,0.85); max-width: none; }
+  .tldr p:last-child { margin-bottom: 0; }
+  .tldr strong { color: var(--highlight); }
+
+  /* === TIMELINE === */
+  .timeline { display: grid; grid-template-columns: 140px 1fr; gap: 32px; margin-top: 8px; }
+  .tl-row { display: contents; }
+  .tl-date { font-family: 'JetBrains Mono', monospace; font-size: 12px; letter-spacing: 0.1em; color: var(--accent); padding-top: 22px; text-align: right; border-right: 2px solid var(--rule); padding-right: 24px; position: relative; }
+  .tl-date::after { content: ''; position: absolute; right: -7px; top: 26px; width: 12px; height: 12px; background: var(--accent); border-radius: 50%; border: 3px solid var(--bg); }
+  .tl-body { padding: 16px 0 28px; border-bottom: 1px solid var(--rule); }
+  .tl-row:last-child .tl-body { border-bottom: none; }
+  .tl-body h4 { font-family: 'Fraunces', serif; font-variation-settings: "opsz" 36, "SOFT" 40; font-size: 22px; font-weight: 500; line-height: 1.2; margin-bottom: 8px; letter-spacing: -0.01em; }
+  .tl-body p { margin-bottom: 0; font-size: 16px; line-height: 1.55; }
+
+  /* === MECHANIC DIAGRAM === */
+  .mechanic { background: var(--bg-alt); border: 1px solid var(--rule); padding: 40px; margin: 32px 0; }
+  .mech-title { font-family: 'JetBrains Mono', monospace; font-size: 11px; letter-spacing: 0.2em; text-transform: uppercase; color: var(--muted); margin-bottom: 20px; }
+  .mech-flow { display: flex; flex-wrap: wrap; align-items: stretch; gap: 12px; }
+  .mech-step { flex: 1; min-width: 130px; background: var(--bg); border: 1px solid var(--rule); padding: 16px; position: relative; }
+  .mech-step-n { font-family: 'JetBrains Mono', monospace; font-size: 10px; color: var(--accent); letter-spacing: 0.15em; margin-bottom: 8px; }
+  .mech-step-label { font-family: 'Fraunces', serif; font-size: 15px; font-weight: 500; line-height: 1.25; color: var(--ink); }
+  .mech-arrow { display: flex; align-items: center; color: var(--accent); font-size: 24px; font-family: serif; }
+
+  /* === INVESTORS === */
+  .investors { margin-top: 8px; display: grid; grid-template-columns: 1fr 1fr; gap: 56px; }
+  .inv-block h4 { font-family: 'JetBrains Mono', monospace; font-size: 11px; letter-spacing: 0.2em; text-transform: uppercase; color: var(--muted); margin-bottom: 20px; padding-bottom: 10px; border-bottom: 1px solid var(--rule); }
+  .inv-list { list-style: none; }
+  .inv-list li { font-family: 'Fraunces', serif; font-variation-settings: "opsz" 24, "SOFT" 30; font-size: 19px; line-height: 1.6; color: var(--ink); border-bottom: 1px dotted var(--rule); padding: 8px 0; display: flex; justify-content: space-between; align-items: baseline; gap: 12px; }
+  .inv-list li:last-child { border-bottom: none; }
+  .inv-list li span { font-family: 'Newsreader', serif; font-style: italic; font-size: 13px; color: var(--muted); text-align: right; flex-shrink: 0; }
+
+  /* === PIVOTS === */
+  .pivots { display: grid; grid-template-columns: 1fr; gap: 0; margin-top: 8px; }
+  .pivot { display: grid; grid-template-columns: 200px 1fr; gap: 48px; padding: 36px 0; border-top: 1px solid var(--rule); }
+  .pivot:last-child { border-bottom: 1px solid var(--rule); }
+  .pivot-meta { padding-top: 6px; }
+  .pivot-phase { font-family: 'JetBrains Mono', monospace; font-size: 11px; letter-spacing: 0.18em; color: var(--accent); margin-bottom: 8px; }
+  .pivot-year { font-family: 'Fraunces', serif; font-variation-settings: "opsz" 72, "SOFT" 30; font-size: 30px; font-weight: 500; line-height: 1; color: var(--ink); }
+  .pivot-body h3 { margin-bottom: 8px; }
+  .pivot-tag { display: inline-block; font-family: 'JetBrains Mono', monospace; font-size: 10px; letter-spacing: 0.15em; text-transform: uppercase; background: var(--bg-alt); color: var(--ink-soft); padding: 4px 10px; margin-bottom: 14px; border: 1px solid var(--rule); }
+  .pivot-body p { font-size: 17px; margin-bottom: 0; }
+
+  /* === DEAL / STRUCTURE BOX === */
+  .deal-box { background: var(--bg-alt); border-left: 6px solid var(--accent); padding: 40px; margin: 24px 0; display: grid; grid-template-columns: 1fr 1fr; gap: 48px; }
+  .deal-box h4 { font-family: 'JetBrains Mono', monospace; font-size: 11px; letter-spacing: 0.2em; text-transform: uppercase; color: var(--accent); margin-bottom: 16px; }
+  .deal-box dt { font-family: 'JetBrains Mono', monospace; font-size: 11px; letter-spacing: 0.12em; text-transform: uppercase; color: var(--muted); margin-top: 14px; margin-bottom: 4px; }
+  .deal-box dt:first-child { margin-top: 0; }
+  .deal-box dd { font-family: 'Fraunces', serif; font-variation-settings: "opsz" 24, "SOFT" 40; font-size: 18px; line-height: 1.35; color: var(--ink); margin-bottom: 4px; }
+
+  /* === DIAGNOSIS === */
+  .diagnosis { display: grid; grid-template-columns: repeat(2, 1fr); gap: 0; border-top: 1px solid var(--rule); border-left: 1px solid var(--rule); }
+  .diag-card { border-right: 1px solid var(--rule); border-bottom: 1px solid var(--rule); padding: 32px; background: var(--bg); position: relative; }
+  .diag-num { font-family: 'Fraunces', serif; font-variation-settings: "opsz" 144, "SOFT" 30, "WONK" 1; font-style: italic; font-size: 52px; line-height: 1; color: var(--accent); margin-bottom: 16px; font-weight: 400; display: block; }
+  .diag-card h4 { font-family: 'Fraunces', serif; font-variation-settings: "opsz" 36, "SOFT" 40; font-size: 20px; font-weight: 600; line-height: 1.25; margin-bottom: 12px; color: var(--ink); }
+  .diag-card p { font-size: 16px; line-height: 1.55; margin-bottom: 0; }
+
+  /* === QUESTIONS === */
+  .questions { counter-reset: q; margin-top: 8px; }
+  .q-item { counter-increment: q; padding: 24px 0 24px 80px; border-bottom: 1px solid var(--rule); position: relative; }
+  .q-item:first-child { border-top: 1px solid var(--rule); }
+  .q-item::before { content: counter(q, decimal-leading-zero); position: absolute; left: 0; top: 24px; font-family: 'Fraunces', serif; font-variation-settings: "opsz" 72, "SOFT" 30; font-style: italic; font-size: 36px; color: var(--accent); font-weight: 400; line-height: 1; }
+  .q-item p { font-family: 'Newsreader', serif; font-size: 20px; line-height: 1.45; color: var(--ink); max-width: none; margin-bottom: 0; }
+
+  /* === FOOTER === */
+  footer { border-top: 2px solid var(--ink); padding: 32px 0 48px; margin-top: 64px; font-family: 'JetBrains Mono', monospace; font-size: 11px; letter-spacing: 0.15em; text-transform: uppercase; color: var(--muted); display: flex; justify-content: space-between; align-items: baseline; flex-wrap: wrap; gap: 16px; }
+  footer span em { font-style: italic; color: var(--accent); text-transform: none; letter-spacing: 0.02em; }
+
+  /* PULL QUOTE */
+  .pullquote { font-family: 'Fraunces', serif; font-variation-settings: "opsz" 144, "SOFT" 50, "WONK" 1; font-style: italic; font-weight: 300; font-size: clamp(28px, 3.4vw, 42px); line-height: 1.2; letter-spacing: -0.015em; color: var(--ink); border-top: 1px solid var(--ink); border-bottom: 1px solid var(--ink); padding: 36px 0; margin: 40px 0; max-width: 32ch; }
+  .pullquote::before { content: '"'; color: var(--accent); margin-right: 4px; }
+  .pullquote::after { content: '"'; color: var(--accent); }
+
+  /* KPI GRID */
+  .kpi-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 0; margin: 24px 0 48px; border-top: 2px solid var(--ink); border-left: 1px solid var(--rule); }
+  .kpi { padding: 28px 24px; border-right: 1px solid var(--rule); border-bottom: 1px solid var(--rule); background: var(--bg); position: relative; }
+  .kpi-period { font-family: 'JetBrains Mono', monospace; font-size: 10px; letter-spacing: 0.18em; color: var(--accent); margin-bottom: 14px; }
+  .kpi-value { font-family: 'Fraunces', serif; font-variation-settings: "opsz" 144, "SOFT" 30, "WONK" 1; font-size: 42px; line-height: 1; font-weight: 500; letter-spacing: -0.025em; color: var(--ink); margin-bottom: 8px; }
+  .kpi-value small { font-size: 15px; color: var(--muted); font-weight: 400; margin-left: 2px; }
+  .kpi-label { font-family: 'Newsreader', serif; font-size: 15px; line-height: 1.4; color: var(--ink-soft); }
+
+  /* TWO COL OPTIMISTIC/SKEPTICAL */
+  .two-col { display: grid; grid-template-columns: 1fr 1fr; gap: 48px; margin: 40px 0; }
+  .col-block { padding: 32px; border: 1px solid var(--rule); }
+  .col-block.optimistic { background: var(--bg-alt); }
+  .col-block.skeptical { background: var(--ink); color: var(--bg); border-color: var(--ink); }
+  .col-block.skeptical h3, .col-block.skeptical p, .col-block.skeptical li, .col-block.skeptical strong { color: var(--bg); }
+  .col-block.skeptical .col-header { color: var(--highlight); border-color: rgba(244,211,94,0.3); }
+  .col-block.skeptical strong { color: var(--highlight); }
+  .col-header { font-family: 'JetBrains Mono', monospace; font-size: 10px; letter-spacing: 0.22em; text-transform: uppercase; color: var(--accent); margin-bottom: 18px; padding-bottom: 10px; border-bottom: 1px solid var(--rule); }
+  .col-block h3 { font-family: 'Fraunces', serif; font-size: 22px; font-weight: 500; line-height: 1.2; margin-bottom: 16px; }
+  .col-block ul { list-style: none; }
+  .col-block li { font-size: 16px; line-height: 1.5; padding-left: 20px; position: relative; margin-bottom: 14px; color: var(--ink-soft); }
+  .col-block.optimistic li::before { content: '↗'; position: absolute; left: 0; color: var(--accent); font-weight: bold; }
+  .col-block.skeptical li::before { content: '↘'; position: absolute; left: 0; color: var(--highlight); font-weight: bold; }
+
+  /* REVIEW QUOTE */
+  .review-quote { background: var(--bg); border-left: 4px solid var(--muted); padding: 20px 24px; margin: 16px 0; font-family: 'Newsreader', serif; font-style: italic; font-size: 16px; line-height: 1.5; color: var(--ink-soft); }
+  .review-quote::before { content: '"'; font-family: 'Fraunces', serif; font-size: 32px; color: var(--accent); line-height: 0; vertical-align: -10px; margin-right: 4px; }
+  .review-attr { display: block; font-style: normal; font-family: 'JetBrains Mono', monospace; font-size: 11px; color: var(--muted); margin-top: 12px; letter-spacing: 0.1em; }
+
+  /* ENGINE DIAGRAM */
+  .engine { background: var(--accent-deep); color: var(--bg); padding: 44px; margin: 32px 0; }
+  .engine h4 { font-family: 'JetBrains Mono', monospace; font-size: 11px; letter-spacing: 0.2em; text-transform: uppercase; color: var(--highlight); margin-bottom: 28px; }
+  .engine-split { display: grid; grid-template-columns: 1fr; gap: 0; }
+  .engine-base { background: rgba(255,255,255,0.07); border: 1px solid rgba(255,255,255,0.18); padding: 20px 24px; margin-bottom: 20px; border-radius: 3px; }
+  .engine-base .eb-label { font-family: 'JetBrains Mono', monospace; font-size: 10px; letter-spacing: 0.16em; color: var(--highlight); margin-bottom: 6px; }
+  .engine-base .eb-text { font-family: 'Fraunces', serif; font-size: 18px; line-height: 1.35; color: var(--bg); }
+  .engine-fork { display: grid; grid-template-columns: 1fr 1fr; gap: 20px; }
+  .fork-path { background: rgba(255,255,255,0.07); border: 1px solid rgba(255,255,255,0.18); padding: 24px; border-radius: 3px; }
+  .fork-path.up { border-color: rgba(244,211,94,0.45); }
+  .fork-cond { font-family: 'JetBrains Mono', monospace; font-size: 11px; letter-spacing: 0.12em; color: var(--highlight); margin-bottom: 12px; text-transform: uppercase; }
+  .fork-outcome { font-family: 'Fraunces', serif; font-size: 19px; font-weight: 500; line-height: 1.25; color: var(--bg); margin-bottom: 10px; }
+  .fork-detail { font-family: 'Newsreader', serif; font-size: 15px; line-height: 1.5; color: rgba(241,239,233,0.82); }
+  .engine-note { margin-top: 24px; font-family: 'Newsreader', serif; font-style: italic; font-size: 15px; color: rgba(241,239,233,0.7); }
+
+  /* COMPARISON TABLE */
+  .compare { width: 100%; border-collapse: collapse; margin: 24px 0; font-size: 16px; }
+  .compare th, .compare td { text-align: left; padding: 16px 18px; border-bottom: 1px solid var(--rule); vertical-align: top; line-height: 1.45; }
+  .compare thead th { font-family: 'JetBrains Mono', monospace; font-size: 11px; letter-spacing: 0.14em; text-transform: uppercase; color: var(--muted); border-bottom: 2px solid var(--ink); }
+  .compare thead th.k { color: var(--accent); }
+  .compare thead th.d { color: var(--ink-soft); }
+  .compare tbody td { color: var(--ink-soft); }
+  .compare td.dim { font-family: 'JetBrains Mono', monospace; font-size: 11px; letter-spacing: 0.08em; text-transform: uppercase; color: var(--ink); width: 18%; }
+  .compare td strong { color: var(--ink); }
+
+  /* RESPONSIVE */
+  @media (max-width: 900px) {
+    .wrap { padding: 0 28px; }
+    .stat-strip { grid-template-columns: repeat(2, 1fr); }
+    .stat:nth-child(2) { border-right: none; padding-right: 0; }
+    .stat:nth-child(3) { padding-left: 0; border-top: 1px solid var(--rule); padding-top: 24px; margin-top: 24px; }
+    .stat:nth-child(4) { border-top: 1px solid var(--rule); padding-top: 24px; margin-top: 24px; }
+    .investors { grid-template-columns: 1fr; gap: 32px; }
+    .pivot { grid-template-columns: 1fr; gap: 16px; padding: 28px 0; }
+    .deal-box { grid-template-columns: 1fr; gap: 24px; padding: 28px; }
+    .diagnosis { grid-template-columns: 1fr; }
+    .timeline { grid-template-columns: 92px 1fr; gap: 20px; }
+    .tl-date { padding-right: 16px; font-size: 11px; }
+    .mech-flow { flex-direction: column; }
+    .mech-arrow { transform: rotate(90deg); align-self: center; }
+    .kpi-grid { grid-template-columns: repeat(2, 1fr); }
+    .kpi-value { font-size: 34px; }
+    .two-col { grid-template-columns: 1fr; gap: 32px; }
+    .engine-fork { grid-template-columns: 1fr; }
+    p.lede::first-letter { font-size: 64px; margin-top: 4px; }
+    .compare { font-size: 14px; }
+    .compare th, .compare td { padding: 12px 10px; }
+  }
+  @media (max-width: 520px) { .kpi-grid { grid-template-columns: 1fr; } }
+  @media print { body { background: #fff; } .hero, section { page-break-inside: avoid; } .tldr, .deal-box, .engine, .kpi-grid, .mechanic { page-break-inside: avoid; } }
+</style>
+</head>
+<body>
+
+<div class="wrap">
+
+  <!-- ============================ MASTHEAD ============================ -->
+  <header class="masthead">
+    <div class="masthead-inner">
+      <div class="masthead-brand">Case&nbsp;Study <em>№ 01</em></div>
+      <div>Pré-leitura · Team Briefing · Confidencial</div>
+    </div>
+  </header>
+
+  <!-- ============================ HERO ============================ -->
+  <article class="hero">
+    <span class="eyebrow">IA Generativa · Hardware Médico · O Pivô</span>
+    <h1 class="title">O caso <em>Midjourney</em>.</h1>
+    <p class="deck">Um laboratório de imagens lucrativo, sem um único dólar de investidor, decide construir um scanner de corpo inteiro submerso em água — e um spa para abrigá-lo. A empresa mais eficiente da IA aposta que o próximo produto não é um pixel, é um átomo.</p>
+
+    <div class="stat-strip">
+      <div class="stat"><div class="stat-label">Receita 2025</div><div class="stat-value">US$ 500<small>M · est.</small></div></div>
+      <div class="stat"><div class="stat-label">Capital de risco</div><div class="stat-value">US$ 0<small>nenhuma rodada</small></div></div>
+      <div class="stat"><div class="stat-label">Aposta médica</div><div class="stat-value">US$ 74<small>M · 5 anos</small></div></div>
+      <div class="stat"><div class="stat-label">Frentes ativas</div><div class="stat-value">8<small>4 sw · 4 hw</small></div></div>
+    </div>
+  </article>
+
+  <!-- ============================ §01 RESUMO (TL;DR) ============================ -->
+  <section id="resumo">
+    <span class="section-num">§ 01 — Resumo</span>
+    <h2>Uma fábrica de imagens decide <em>escanear seu corpo</em>.</h2>
+    <div class="tldr">
+      <h3>O essencial</h3>
+      <p>A <strong>Midjourney</strong> é a anomalia financeira da IA: fundada por David Holz (ex-Leap Motion) como "laboratório de pesquisa independente", virou lucrativa cerca de um mês após o lançamento em 2022, chegou a uma <strong>receita estimada em US$ 500M em 2025</strong> e nunca levantou capital de risco. Com ~160 pessoas, é uma das empresas de maior receita por funcionário do mundo.</p>
+      <p>Em <strong>17 de junho de 2026</strong>, a empresa anunciou o "Midjourney Medical": um scanner de corpo inteiro por ultrassom que submerge a pessoa em água, dispara ondas sonoras de todos os ângulos e reconstrói uma imagem 3D — alegadamente em 60 segundos, por poucos dólares. Para isso, licenciou chips da Butterfly Network num acordo de <strong>até US$ 74M</strong> e planeja abrir um "Spa Midjourney" em São Francisco até o fim de 2027.</p>
+      <p>O movimento é fascinante e arriscado em igual medida. De um lado, autofinanciamento total, ambição de prevenção de saúde e uma marca de consumo poderosa. De outro: <strong>zero aprovação regulatória</strong>, validação em apenas 12 pessoas, ceticismo de especialistas (mais DEXA do que ressonância) e o risco clássico de sobrediagnóstico em escala. E uma sombra: o processo de copyright de Disney e Universal paira sobre o caixa que banca tudo.</p>
+    </div>
+  </section>
+
+  <!-- ============================ §02 O PRODUTO ============================ -->
+  <section id="produto">
+    <span class="section-num">§ 02 — O Produto</span>
+    <h2>Dois produtos, uma tese: <em>ampliar o humano</em>.</h2>
+    <p class="lede">O núcleo da Midjourney sempre foi gerar imagens a partir de texto — uma máquina de assinaturas com margem de software. O novo produto inverte o domínio: troca o pixel pelo átomo, mas mantém a mesma promessa de "dar superpoderes ao corpo humano".</p>
+
+    <div class="mechanic">
+      <div class="mech-title">A mecânica do scanner — Full Body Ultrasonic Computational Tomography</div>
+      <div class="mech-flow">
+        <div class="mech-step"><div class="mech-step-n">01</div><div class="mech-step-label">Pessoa sobe numa plataforma sobre um tanque raso de água</div></div>
+        <div class="mech-arrow">→</div>
+        <div class="mech-step"><div class="mech-step-n">02</div><div class="mech-step-label">A plataforma desce ~5 cm/s, submergindo o corpo</div></div>
+        <div class="mech-arrow">→</div>
+        <div class="mech-step"><div class="mech-step-n">03</div><div class="mech-step-label">Transdutores disparam ultrassom de todos os ângulos</div></div>
+        <div class="mech-arrow">→</div>
+        <div class="mech-step"><div class="mech-step-n">04</div><div class="mech-step-label">~2 petaflops reconstroem terabytes/s em imagem 3D</div></div>
+        <div class="mech-arrow">→</div>
+        <div class="mech-step"><div class="mech-step-n">05</div><div class="mech-step-label">Mapa do corpo entregue — alegadamente em ~60s</div></div>
+      </div>
+    </div>
+
+    <p>O hardware integra <strong>40 módulos de ultrassom-em-chip da Butterfly Network</strong>. Há divergência nas fontes sobre o número de transdutores — comunicados falam em "cerca de meio milhão" de pontos emissores; outra leitura cita ~8.960 — vale confirmar a especificação real. O posicionamento contra a ressonância magnética é agressivo: <strong>~10x mais barato e ~60x mais rápido que um MRI</strong>, sem radiação e sem campo magnético. A entrega ao consumidor não é via hospital: é via varejo próprio, o "Spa Midjourney", com saunas, ofurôs e banhos frios em volta dos scanners.</p>
+  </section>
+
+  <!-- ============================ §03 LINHA DO TEMPO ============================ -->
+  <section id="timeline">
+    <span class="section-num">§ 03 — Linha do Tempo</span>
+    <h2>De Discord a um <em>spa de diagnóstico</em>.</h2>
+    <div class="timeline">
+      <div class="tl-row">
+        <div class="tl-date">2021</div>
+        <div class="tl-body"><h4>Fundação</h4><p>David Holz deixa a Leap Motion e monta a Midjourney como "laboratório de pesquisa independente", explicitamente fora do trilho do venture capital.</p></div>
+      </div>
+      <div class="tl-row">
+        <div class="tl-date">Jul 2022</div>
+        <div class="tl-body"><h4>⚡ Beta no Discord</h4><p>O gerador de imagens entra em beta aberto. A empresa relata ter ficado lucrativa cerca de um mês depois — sem marketing, sem investidores.</p></div>
+      </div>
+      <div class="tl-row">
+        <div class="tl-date">2022–2024</div>
+        <div class="tl-body"><h4>Escala dos modelos V4–V6</h4><p>Saltos sucessivos de qualidade. A receita escala de ~US$ 50M (2022) para a casa das centenas de milhões, ainda com time enxuto.</p></div>
+      </div>
+      <div class="tl-row">
+        <div class="tl-date">Jul 2025</div>
+        <div class="tl-body"><h4>⚡ Vídeo e "world models"</h4><p>Lança o modelo de vídeo V1 e a "Midjourney TV", um stream 24/7. Holz articula a visão: de imagem a vídeo, a 3D, a simulações de mundo abertas em tempo real.</p></div>
+      </div>
+      <div class="tl-row">
+        <div class="tl-date">11 Jun 2025</div>
+        <div class="tl-body"><h4>⚠ Disney e Universal processam</h4><p>Primeira grande ação de Hollywood contra uma IA de imagem: acusação de infração massiva de copyright. A Midjourney invoca uso transformativo (fair use). Sem decisão final até jun/2026.</p></div>
+      </div>
+      <div class="tl-row">
+        <div class="tl-date">Jun 2026</div>
+        <div class="tl-body"><h4>V8.1 vira modelo padrão</h4><p>Atualização do core: melhor renderização de texto, geração mais rápida, modo Draft. O negócio de imagens segue acelerando enquanto o anúncio maior é preparado.</p></div>
+      </div>
+      <div class="tl-row">
+        <div class="tl-date">17 Jun 2026</div>
+        <div class="tl-body"><h4>⚡ Midjourney Medical</h4><p>Revelação do scanner de corpo inteiro e do plano do Spa. Acordo com a Butterfly Network (até US$ 74M). Uma das 8 frentes ativas — 4 de software, 4 de hardware (2 de mão, 2 "máquinas gigantes").</p></div>
+      </div>
+      <div class="tl-row">
+        <div class="tl-date">Fim 2027</div>
+        <div class="tl-body"><h4>Spa-piloto em SF (planejado)</h4><p>~25.000 ft² em Union Square, 9–10 scanners. Meta declarada: 50.000 scanners no mundo até 2031, "mais scans/ano que todos os MRIs da Terra somados".</p></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ============================ §04 A CONTA QUE BANCA ============================ -->
+  <section id="investidores">
+    <span class="section-num">§ 04 — A Conta (não há cap table)</span>
+    <h2>Não há investidores. <em>Há um caixa.</em></h2>
+    <p>A seção mais reveladora deste case é a que não existe: não há rodadas, não há fundos, não há conselho de investidores. A Midjourney banca a aposta médica inteiramente com o fluxo de caixa do negócio de imagens. Isso é, ao mesmo tempo, a maior liberdade da empresa e a sua maior dependência — todo átomo é pago por um pixel.</p>
+    <div class="investors">
+      <div class="inv-block">
+        <h4>Como o dinheiro entra</h4>
+        <ul class="inv-list">
+          <li>Assinaturas <span>US$ 10–120 / mês</span></li>
+          <li>~1,4M assinantes pagantes <span>estimativa de mercado</span></li>
+          <li>~21M de membros no Discord <span>topo de funil</span></li>
+          <li>Tier Enterprise <span>novo em 2026, agências</span></li>
+          <li>Receita estimada 2025 <span>US$ 500M (US$ 300M em 2024)</span></li>
+        </ul>
+      </div>
+      <div class="inv-block">
+        <h4>Como o dinheiro sai agora</h4>
+        <ul class="inv-list">
+          <li>Acordo Butterfly <span>até US$ 74M / 5 anos</span></li>
+          <li>Spa-piloto em SF <span>~25.000 ft², fim de 2027</span></li>
+          <li>8 frentes de P&amp;D <span>4 software · 4 hardware</span></li>
+          <li>Cluster de compute do scanner <span>~2 petaflops por máquina</span></li>
+          <li>Sem capital externo de saúde <span>autofinanciado</span></li>
+        </ul>
+      </div>
+    </div>
+    <p style="margin-top:32px;"><em>Nota de fontes:</em> os números de receita e de headcount divergem entre rastreadores (receita reportada de US$ 200M a US$ 500M; time de ~107 a ~163 pessoas). Tratamos todos como estimativas de terceiros — a Midjourney é privada e não divulga demonstrativos.</p>
+  </section>
+
+  <!-- ============================ PULL QUOTE ============================ -->
+  <section>
+    <div class="pullquote">A empresa mais lucrativa por funcionário da IA decidiu que seu próximo produto seria o seu próprio corpo.</div>
+  </section>
+
+  <!-- ============================ §05 O MODELO EM NÚMEROS ============================ -->
+  <section id="numeros">
+    <span class="section-num">§ 05 — O Modelo em Números</span>
+    <h2>Os números da eficiência — e os da <em>promessa</em>.</h2>
+    <p class="lede">Há dois conjuntos de números aqui. Um é real e auditável pelo mercado: a eficiência absurda do negócio de imagens. O outro é prospectivo e não validado: as alegações sobre o scanner. Misturá-los é o principal risco de leitura deste case.</p>
+
+    <div class="kpi-grid">
+      <div class="kpi"><div class="kpi-period">2022 · pós-lançamento</div><div class="kpi-value">~30<small>dias</small></div><div class="kpi-label">Tempo até a lucratividade após o beta.</div></div>
+      <div class="kpi"><div class="kpi-period">Receita · estimada</div><div class="kpi-value">US$ 500<small>M (2025)</small></div><div class="kpi-label">~US$ 300M em 2024; crescimento de ~10x desde 2022.</div></div>
+      <div class="kpi"><div class="kpi-period">Eficiência</div><div class="kpi-value">~US$ 3–5<small>M / func.</small></div><div class="kpi-label">Receita por funcionário entre as mais altas do setor.</div></div>
+      <div class="kpi"><div class="kpi-period">Time</div><div class="kpi-value">~160<small>pessoas</small></div><div class="kpi-label">Fontes divergem (107–163). Estrutura "ultraleve".</div></div>
+      <div class="kpi"><div class="kpi-period">Base</div><div class="kpi-value">~1,4<small>M assinantes</small></div><div class="kpi-label">Estimativa; ~21M de membros no Discord.</div></div>
+      <div class="kpi"><div class="kpi-period">Scanner · alegado</div><div class="kpi-value">60<small>seg</small></div><div class="kpi-label">Protótipo real rodou ~20 min em 12 pessoas.</div></div>
+      <div class="kpi"><div class="kpi-period">Acordo Butterfly</div><div class="kpi-value">US$ 74<small>M</small></div><div class="kpi-label">US$ 15M inicial + US$ 10M/ano + até US$ 9M em metas.</div></div>
+      <div class="kpi"><div class="kpi-period">Meta 2031</div><div class="kpi-value">50.000<small>scanners</small></div><div class="kpi-label">Ambição declarada de capacidade global.</div></div>
+      <div class="kpi"><div class="kpi-period">Alegação Holz</div><div class="kpi-value">−30%<small>mortes</small></div><div class="kpi-label">Triagem precoce preveniria até 30% das mortes globais — não validado.</div></div>
+    </div>
+
+    <h3 style="margin-top: 48px; margin-bottom: 24px;">A leitura charitável <em>versus</em> a cética</h3>
+    <div class="two-col">
+      <div class="col-block optimistic">
+        <div class="col-header">A leitura oficial · narrativa pública</div>
+        <h3>Um moonshot bancado por um caixa real</h3>
+        <ul>
+          <li>Autofinanciamento dá <strong>liberdade total</strong> para apostas de longo prazo que VCs não tolerariam.</li>
+          <li>A marca Midjourney tem <strong>confiança e estética</strong> raras — ativos transferíveis para saúde de consumo.</li>
+          <li>Ultrassom + IA pode democratizar triagem que hoje custa milhares e leva semanas.</li>
+          <li>Abrir pelo <strong>varejo (Spa)</strong> controla a experiência e contorna o ciclo de vendas hospitalar.</li>
+          <li>8 frentes = portfólio de opções; basta uma virar para justificar o conjunto.</li>
+        </ul>
+      </div>
+      <div class="col-block skeptical">
+        <div class="col-header">A leitura entre linhas · sinais a investigar</div>
+        <h3>Promessa de MRI, realidade de DEXA</h3>
+        <ul>
+          <li><strong>Zero clearance FDA.</strong> Validação em 12 pessoas, sem estudo publicado.</li>
+          <li>Ultrassom <strong>não atravessa osso</strong> nem o cérebro — comparar a MRI é enganoso (mais perto de um DEXA).</li>
+          <li>Triagem de corpo inteiro em saudáveis gera <strong>sobrediagnóstico</strong> e "incidentalomas" em massa.</li>
+          <li>Spa + scan quase-diagnóstico ecoa a categoria <strong>wellness à la Theranos</strong>, não imagem médica.</li>
+          <li>Dispersão: 8 frentes simultâneas num time de ~160 — foco é o recurso mais escasso.</li>
+        </ul>
+      </div>
+    </div>
+
+    <h3 style="margin-top: 56px; margin-bottom: 16px;">Sinais qualitativos</h3>
+    <p>O que parceiros, especialistas e o próprio fundador dizem — citações curtas e parafraseadas.</p>
+    <div class="review-quote">A Butterfly confirmou o acordo de licença e que o scanner usa 40 de seus módulos de ultrassom-em-chip por sistema.<span class="review-attr">— Butterfly Network, comunicado (18 jun 2026)</span></div>
+    <div class="review-quote">Ultrassom não enxerga através de osso denso; chamar o aparelho de alternativa "de corpo inteiro" ao MRI é enganoso — está mais para um DEXA.<span class="review-attr">— Eric Topol, Scripps Research (paráfrase)</span></div>
+    <div class="review-quote">A meta é tornar humanos mais imaginativos, não construir máquinas imaginativas — a distinção, para Holz, é o ponto.<span class="review-attr">— David Holz, fundador (paráfrase)</span></div>
+    <div class="review-quote">Ainda não há análise independente rigorosa nem validação clínica das alegações do scanner.<span class="review-attr">— Análise independente em redes, jun 2026 (paráfrase)</span></div>
+  </section>
+
+  <!-- ============================ §06 AS FASES / O PIVOT ============================ -->
+  <section id="pivot">
+    <span class="section-num">§ 06 — As Fases</span>
+    <h2>Do pixel ao mundo, do mundo ao <em>átomo</em>.</h2>
+    <p class="lede">Visto de perto, o "pivô médico" não é um desvio — é o terceiro passo de uma escada que Holz vinha desenhando em público. A pergunta é se a escada tem um corrimão lógico ou se cada degrau é uma empresa diferente disputando o mesmo caixa.</p>
+    <div class="pivots">
+      <div class="pivot">
+        <div class="pivot-meta"><div class="pivot-phase">Fase 01</div><div class="pivot-year">2022–24</div></div>
+        <div class="pivot-body">
+          <span class="pivot-tag">Imagem · Assinatura · Margem de software</span>
+          <h3>A fábrica de imagens</h3>
+          <p>O core: texto vira imagem, vendido por assinatura via Discord e web. Lucrativo desde quase o dia um, sem marketing nem capital externo. É a máquina que gera o caixa.</p>
+        </div>
+      </div>
+      <div class="pivot">
+        <div class="pivot-meta"><div class="pivot-phase">Fase 02</div><div class="pivot-year">2025</div></div>
+        <div class="pivot-body">
+          <span class="pivot-tag">Vídeo · 3D · World models</span>
+          <h3>De imagem a mundos</h3>
+          <p>Modelo de vídeo V1, Midjourney TV e a tese das "simulações de mundo abertas em tempo real". Ainda software, mas já uma ambição de simular realidade — não só ilustrá-la.</p>
+        </div>
+      </div>
+      <div class="pivot">
+        <div class="pivot-meta"><div class="pivot-phase">Fase 03</div><div class="pivot-year">2026</div></div>
+        <div class="pivot-body">
+          <span class="pivot-tag">Hardware · Saúde · Varejo próprio</span>
+          <h3>Do pixel ao átomo</h3>
+          <p>Midjourney Medical, o scanner e o Spa. Sai do bit puro para máquinas físicas, fluxo regulatório e operação de varejo — três músculos que a empresa nunca exercitou.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ============================ §07 DEEP-DIVE ============================ -->
+  <section id="deepdive">
+    <span class="section-num">§ 07 — A Engenharia da Aposta</span>
+    <h2>O que os US$ 74M <em>compram</em> — e o que ainda não.</h2>
+    <p class="lede">A aposta médica pode ser dissecada em duas perguntas: o que o dinheiro de fato adquire hoje, e qual a porta regulatória que a empresa escolheu não atravessar (ainda). As duas respostas explicam por que o produto estreia num spa, e não num hospital.</p>
+
+    <div class="deal-box">
+      <div>
+        <h4>O que a aposta compra</h4>
+        <dl>
+          <dt>Tecnologia de base</dt><dd>Licença dos chips Butterfly + água como meio + IA de reconstrução.</dd>
+          <dt>Economia alegada</dt><dd>~10x mais barato e ~60x mais rápido que MRI; poucos dólares por scan.</dd>
+          <dt>Distribuição</dt><dd>Spa próprio — varejo de bem-estar, não venda B2B a hospitais.</dd>
+          <dt>Marca</dt><dd>Confiança e estética da Midjourney aplicadas a um ato íntimo (escanear o corpo).</dd>
+        </dl>
+      </div>
+      <div>
+        <h4>O que ela ainda não tem</h4>
+        <dl>
+          <dt>Aprovação</dt><dd>Nenhum clearance da FDA para uso diagnóstico.</dd>
+          <dt>Validação</dt><dd>Protótipo testado em 12 pessoas, ~20 min; sem estudo publicado.</dd>
+          <dt>Física</dt><dd>Ultrassom não penetra osso/cérebro — cobertura "de corpo inteiro" é parcial.</dd>
+          <dt>Estatística</dt><dd>Sobrediagnóstico em escala pode tornar a triagem líquida negativa para saudáveis.</dd>
+        </dl>
+      </div>
+    </div>
+
+    <div class="engine">
+      <h4>A bifurcação regulatória — por que estreia como "bem-estar"</h4>
+      <div class="engine-split">
+        <div class="engine-base">
+          <div class="eb-label">Ponto de partida</div>
+          <div class="eb-text">Lançar o scanner medindo <strong>composição corporal</strong> (gordura, músculo, densidade) — não diagnóstico de doença.</div>
+        </div>
+        <div class="engine-fork">
+          <div class="fork-path up">
+            <div class="fork-cond">Pista escolhida · agora</div>
+            <div class="fork-outcome">Bem-estar / composição corporal</div>
+            <div class="fork-detail">Não exige clearance da FDA. Permite abrir o Spa já, gerar receita e dados, e refinar o aparelho com clientes reais.</div>
+          </div>
+          <div class="fork-path">
+            <div class="fork-cond">Pista adiada · depois</div>
+            <div class="fork-outcome">Diagnóstico médico</div>
+            <div class="fork-detail">Exige clearance da FDA, validação clínica e anos de processo. É onde mora a alegação de "prevenir 30% das mortes".</div>
+          </div>
+        </div>
+        <div class="engine-note">A escolha de abrir pela composição corporal não é detalhe de marketing: sinaliza que a empresa sabe exatamente onde está a borda regulatória — e decidiu operar logo abaixo dela.</div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ============================ §08 COMPARAÇÃO ============================ -->
+  <section id="comparacao">
+    <span class="section-num">§ 08 — Midjourney vs. Neko Health</span>
+    <h2>Dois caminhos para a <em>triagem como consumo</em>.</h2>
+    <p>A Midjourney não inventou a ideia de "scan preventivo como produto de consumo". A Neko Health (de Daniel Ek, da Spotify) e players de MRI como Prenuvo e Ezra já a perseguem. O contraste com a Neko é o mais instrutivo — mesma tese de fundo, escolhas opostas de capital e de porta de entrada.</p>
+    <table class="compare">
+      <thead><tr><th class="dim">Dimensão</th><th class="d">Neko Health</th><th class="k">Midjourney Medical</th></tr></thead>
+      <tbody>
+        <tr><td class="dim">Capital</td><td>US$ 260M em Série B; avaliação ~US$ 1,8 bi (VC).</td><td><strong>Autofinanciado.</strong> US$ 0 de capital externo; banca com o caixa de imagens.</td></tr>
+        <tr><td class="dim">Tecnologia</td><td>Câmeras térmicas/3D, ECG, lasers e sensores + IA.</td><td>Ultrassom-em-chip (Butterfly) + água + IA de reconstrução.</td></tr>
+        <tr><td class="dim">Tempo / preço</td><td>~50 min; £299 por scan no Reino Unido.</td><td>~60s alegado (protótipo ~20 min); "poucos dólares".</td></tr>
+        <tr><td class="dim">Entrada no mercado</td><td>Clínicas próprias, enquadradas como saúde preventiva.</td><td><strong>Spa de bem-estar</strong> (varejo lifestyle), não clínica.</td></tr>
+        <tr><td class="dim">Regulatório</td><td>Posicionado dentro do sistema de saúde.</td><td>Abre como composição corporal; FDA fica para depois.</td></tr>
+        <tr><td class="dim">Fundador</td><td>Daniel Ek (Spotify) — operador de consumo em escala.</td><td>David Holz (Leap Motion, Midjourney) — hardware + IA.</td></tr>
+      </tbody>
+    </table>
+    <p><strong>Lição cruzada:</strong> os dois apostam que a triagem preventiva vira hábito de consumo. A diferença é a fonte de coragem. A Neko comprou capital paciente de VCs de saúde e entrou pela porta clínica; a Midjourney comprou coragem com o próprio caixa e entrou pela porta do bem-estar — mais rápida, menos regulada, mas também mais perto da fronteira reputacional onde "spa" e "diagnóstico" se confundem.</p>
+  </section>
+
+  <!-- ============================ §09 DIAGNÓSTICO ============================ -->
+  <section id="diagnostico">
+    <span class="section-num">§ 09 — Diagnóstico</span>
+    <h2>Sinais para <em>vigiar</em>, não veredictos.</h2>
+    <p>O que segue são hipóteses observáveis — coisas que, se verdadeiras, devem deixar rastro nos próximos 12–24 meses. Servem para estruturar a discussão do time, não para encerrá-la.</p>
+    <div class="diagnosis" style="margin-top: 32px;">
+      <div class="diag-card"><span class="diag-num">i.</span><h4>O core é o produto; o resto é opção</h4><p>O caixa de imagens financia tudo. Se o core desacelera (concorrência, litígio), o portfólio de hardware fica exposto de uma vez. Vigiar: receita e churn do core.</p></div>
+      <div class="diag-card"><span class="diag-num">ii.</span><h4>A pista de bem-estar é uma escolha deliberada</h4><p>Abrir por composição corporal evita a FDA. Não é ingenuidade — é consciência da borda regulatória. Vigiar: quando (e se) buscarem clearance diagnóstico.</p></div>
+      <div class="diag-card"><span class="diag-num">iii.</span><h4>O Spa pode ser o fosso, não a vaidade</h4><p>Controlar a experiência de varejo — confiança, conforto, marca — pode ser mais defensável que o chip licenciado. Vigiar: economia por unidade de Spa.</p></div>
+      <div class="diag-card"><span class="diag-num">iv.</span><h4>O risco não é a física, é a estatística</h4><p>Sobrediagnóstico em escala pode destruir a tese de valor mesmo que o hardware funcione. Vigiar: taxa de incidentalomas e custo de follow-up.</p></div>
+      <div class="diag-card"><span class="diag-num">v.</span><h4>Hardware testa a cultura "ultraleve"</h4><p>US$ 3–5M de receita por funcionário vêm de software. Átomos têm outra física de custo, prazo e responsabilidade. Vigiar: headcount e atrasos.</p></div>
+      <div class="diag-card"><span class="diag-num">vi.</span><h4>O litígio é uma sombra estratégica</h4><p>Disney/Universal pode reprecificar o core que banca o moonshot. Vigiar: andamento do processo e qualquer acordo de licenciamento de dados.</p></div>
+      <div class="diag-card"><span class="diag-num">vii.</span><h4>A marca é o ativo mais transferível</h4><p>A confiança e a estética da Midjourney podem migrar para saúde melhor que qualquer patente. Vigiar: percepção pública após os primeiros scans reais.</p></div>
+      <div class="diag-card"><span class="diag-num">viii.</span><h4>Foco vs. portfólio de moonshots</h4><p>8 frentes simultâneas podem ser diversificação inteligente ou dispersão fatal. Vigiar: quais frentes recebem time e quais silenciam.</p></div>
+    </div>
+  </section>
+
+  <!-- ============================ §10 DISCUSSÃO ============================ -->
+  <section id="questoes">
+    <span class="section-num">§ 10 — Discussão</span>
+    <h2>As perguntas <em>abertas</em>.</h2>
+    <p>Sem resposta única. O exercício é triangular antes de concluir — e perguntar o que este case ensina para a nossa própria tese.</p>
+    <div class="questions" style="margin-top: 32px;">
+      <div class="q-item"><p>Se a tese é "ampliar as capacidades humanas", imagem e medicina são a mesma empresa — ou duas empresas dividindo um caixa?</p></div>
+      <div class="q-item"><p>Quanto do valor de Midjourney Medical está no chip (licenciado, replicável) e quanto na marca e no varejo próprio (proprietários, defensáveis)?</p></div>
+      <div class="q-item"><p>O autofinanciamento é vantagem (liberdade, sem diluição) ou risco (sem disciplina externa nem capital paciente especializado em saúde)?</p></div>
+      <div class="q-item"><p>A pista de bem-estar é uma ponte para o diagnóstico — ou um teto permanente que a empresa nunca vai querer atravessar?</p></div>
+      <div class="q-item"><p>O que o processo de copyright revela sobre a fragilidade do caixa que banca o moonshot? Quanto do enterprise value depende de um desfecho de fair use?</p></div>
+      <div class="q-item"><p>Para a nossa tese (RWA / tokenização): a lição é "um core lucrativo banca apostas adjacentes" — ou "cuidado com dispersão antes de validar o core"?</p></div>
+      <div class="q-item"><p>Se fôssemos atacar "triagem preventiva como consumo" hoje, entraríamos pelo hardware, pelo software de leitura/IA, ou pela camada de confiança e marca?</p></div>
+    </div>
+  </section>
+
+  <!-- ============================ FOOTER ============================ -->
+  <footer>
+    <span>Briefing interno · Pré-leitura · Não distribuir</span>
+    <span>Série Cases · Case <em>№ 01</em> · jun 2026</span>
+  </footer>
+
+</div>
+
+</body>
+</html>
